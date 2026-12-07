@@ -1,0 +1,231 @@
+/* Unified character cards (v1).
+ * Scope all changes to the People section; approved source art and stories are untouched.
+ */
+#people .album-card-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:22px;
+  align-items:stretch;
+  max-width:1100px;
+}
+#people .album-card-grid > :is(.album-card,.character-card-placeholder){
+  min-width:0;
+  min-height:427px;
+  height:100%;
+  border:1px solid #e6d5ca;
+  border-radius:20px;
+  background:#fffdf9;
+  box-shadow:0 7px 24px rgba(75,47,44,.08);
+  overflow:hidden;
+  margin:0!important;
+}
+#people .album-card-grid > :is(.album-card,.character-card-placeholder) > .album-card-preview{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:flex-start;
+  width:100%;
+  min-height:427px;
+  height:100%;
+  padding:0;
+  border:0;
+  border-radius:19px;
+  background:#fffdf9;
+  text-align:center;
+  transition:background-color .15s ease,transform .15s ease;
+}
+#people .album-card-grid > .album-card > .album-card-preview:hover{background:#fff8f2}
+#people .album-card-grid .album-card-cover{
+  flex:none;
+  display:block;
+  box-sizing:border-box;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0;
+  height:245px!important;
+  max-height:245px!important;
+  border-radius:0;
+  background:radial-gradient(ellipse at 50% 42%,#f5e6e0,#e9dad3 80%);
+  object-fit:contain!important;
+  padding:14px 24px 0;
+  box-shadow:inset 0 -1px 0 rgba(124,82,86,.09);
+}
+#people .album-card-grid .album-card-preview-content{
+  display:flex;
+  flex:1;
+  width:100%;
+  padding:14px 14px 17px;
+  gap:6px;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  text-align:center;
+}
+#people .album-card-grid .album-card-kicker{
+  font-size:11px;
+  letter-spacing:0;
+  font-weight:650;
+  color:#986e79;
+}
+#people .album-card-grid .album-card-title{
+  font-size:clamp(23px,2.4vw,28px);
+  font-weight:700;
+  line-height:1.22;
+  color:#674752;
+}
+#people .album-card-grid .album-card-teaser{
+  font-size:13px;
+  color:#76675f;
+  line-height:1.45;
+  min-height:38px;
+  max-height:38px;
+  text-align:center;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+#people .album-card-grid .album-card-action{
+  margin-top:auto;
+  justify-content:center;
+  min-height:36px;
+  width:100%;
+  border:1px solid #dcc2c6;
+  background:#fbf0ef;
+  border-radius:999px;
+  padding:7px 10px;
+  font-size:13px;
+  color:#80535e;
+}
+#people .album-card-grid .album-card-chevron{transform:none;font-size:18px}
+#people .album-card-grid .character-card-placeholder{pointer-events:none}
+#people .character-card-placeholder .album-card-preview{cursor:default}
+#people .album-card-grid > .album-card:focus-within,
+#people .album-card-grid > .album-card:hover{
+  border-color:#bf9ba6;
+  box-shadow:0 10px 27px rgba(95,58,63,.13);
+}
+
+/* Detail view lives in a separate modal; the underlying card grid stays in place. */
+dialog#characterDetailDialog{
+  position:fixed;
+  inset:0;
+  margin:auto;
+  padding:0;
+  width:min(95vw,1100px);
+  max-width:none;
+  max-height:94dvh;
+  height:auto;
+  overflow:auto;
+  border:1px solid #e2cfc4;
+  border-radius:22px;
+  background:#fffcf7;
+  color:#513e3f;
+  box-shadow:0 30px 90px rgba(30,23,28,.30);
+  direction:rtl;
+}
+dialog#characterDetailDialog::backdrop{background:rgba(34,25,28,.70);backdrop-filter:blur(3px)}
+#characterDetailDialog .character-detail-head{
+  position:sticky;
+  top:0;
+  z-index:15;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:15px clamp(15px,3vw,30px);
+  background:#fff8f2;
+  border-bottom:1px solid #e6d4cc;
+}
+#characterDetailDialog .character-detail-head h2{
+  font:700 clamp(22px,3vw,29px)/1.25 Arial,'Noto Sans Hebrew',sans-serif;
+  color:#684653;
+  margin:0;
+}
+#characterDetailDialog .character-detail-head button{
+  border:1px solid #cfb4bd;
+  color:#795462;
+  background:#fff;
+  border-radius:999px;
+  padding:8px 17px;
+  min-height:42px;
+  font-size:14px;
+  font-weight:700;
+  white-space:nowrap;
+}
+#characterDetailDialog .character-detail-head button:hover{background:#f9e6ec}
+#characterDetailDialog .character-detail-head button:focus-visible{outline:3px solid #ab7285;outline-offset:2px}
+#characterDetailDialog .character-detail-slot > .album-card{
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  margin:0!important;
+  padding:0!important;
+  background:#fffcf7;
+  max-width:none;
+  width:100%;
+}
+#characterDetailDialog .album-card > .album-card-preview{display:none!important}
+#characterDetailDialog .album-card > .album-card-body{width:100%;padding:0 0 26px;animation:none}
+#characterDetailDialog .album-card .album-inner-tabs{padding:20px 12px 6px}
+#characterDetailDialog :is(.person-head,.eyal-layout,.ben-layout,.yuval-layout){
+  display:grid;
+  grid-template-columns:minmax(225px,345px) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(14px,3vw,30px);
+  padding:clamp(18px,3vw,32px);
+  margin:0 auto;
+  max-width:1050px;
+}
+#characterDetailDialog :is(.milan-carousel,.eyal-carousel,.ben-gallery,.yuval-portrait){
+  width:100%;
+  max-width:355px;
+  margin-inline:auto;
+  min-width:0;
+}
+#characterDetailDialog :is(#malinBig,#eyalHero,#benHero,#yuvalHero,.person-cover){
+  width:100%!important;
+  max-width:100%!important;
+  height:410px!important;
+  max-height:410px!important;
+  object-fit:contain!important;
+  margin:auto;
+}
+#characterDetailDialog .person-head h3,
+#characterDetailDialog .eyal-identity h3,
+#characterDetailDialog .ben-identity h3,
+#characterDetailDialog .yuval-description h3{
+  font-size:clamp(30px,4vw,40px);
+  line-height:1.25;
+  color:#674752;
+}
+#characterDetailDialog .person-head p,
+#characterDetailDialog .eyal-identity p,
+#characterDetailDialog .ben-identity p,
+#characterDetailDialog .yuval-description p{
+  font-size:16px;
+  line-height:1.8;
+}
+#characterDetailDialog .album-card-close{margin:20px auto 10px}
+#characterDetailDialog :is(.storybook-book,.eyal-story,.eyal-memory-poster){max-width:940px}
+@media (max-width:930px){
+  #people .album-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+}
+@media (max-width:620px){
+  #people .album-card-grid{grid-template-columns:1fr;gap:15px;max-width:440px}
+  #people .album-card-grid > :is(.album-card,.character-card-placeholder){min-height:389px}
+  #people .album-card-grid > :is(.album-card,.character-card-placeholder) > .album-card-preview{min-height:389px}
+  #people .album-card-grid .album-card-cover{height:226px!important;max-height:226px!important;padding:10px 22px 0}
+  #people .album-card-grid .album-card-preview-content{padding:11px 15px 13px}
+  dialog#characterDetailDialog{width:100vw;height:100dvh;max-height:100dvh;border-radius:0;border:0}
+  #characterDetailDialog :is(.person-head,.eyal-layout,.ben-layout,.yuval-layout){
+    grid-template-columns:1fr;gap:16px;padding:14px 15px 24px;
+  }
+  #characterDetailDialog :is(#malinBig,#eyalHero,#benHero,#yuvalHero,.person-cover){
+    height:350px!important;max-height:350px!important;
+  }
+  #characterDetailDialog .character-detail-head{padding:12px 14px}
+  #characterDetailDialog .character-detail-head h2{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){
+  #people .album-card-grid > .album-card,.album-card-preview{transition:none}
+}
